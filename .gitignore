@@ -1,0 +1,22 @@
+# بيئات بايثون الافتراضية
+pcap_env/
+venv/
+.venv/
+env/
+
+# مخرجات PyInstaller المؤقتة
+build/
+dist/
+*.manifest
+
+# ملفات بايثون المترجمة
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ملفات الشبكة والبيانات الحساسة (للحماية من رفعها بالخطأ)
+*.pcap
+*.pcapng
+*.cap
+*.json
+!assets/*.json
