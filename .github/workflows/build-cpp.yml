@@ -1,0 +1,132 @@
+name: Build Native C++ (Qt6) Releases
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    name: Build Linux (x86_64 .deb & tar.gz)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Qt6 and libpcap build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build qt6-base-dev libpcap-dev dpkg-dev
+
+      - name: Configure and Build (Release)
+        run: |
+          cmake -S cpp -B cpp/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build cpp/build --parallel
+
+      - name: Package .deb and .tar.gz
+        run: |
+          mkdir -p release-assets
+          cpack --config cpp/build/CPackConfig.cmake -B cpp/dist
+          cp cpp/dist/*.deb release-assets/PcapSanitizerStudio-Cpp-Linux-x86_64.deb
+          tar -czf release-assets/PcapSanitizerStudio-Cpp-Linux-x86_64.tar.gz -C cpp/build PcapSanitizerStudio
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpp-linux
+          path: release-assets/*
+
+  build-windows:
+    name: Build Windows (x64 Portable ZIP)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Qt 6 (MSVC 2022 x64)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.1'
+          arch: 'win64_msvc2022_64'
+
+      - name: Download and extract Npcap SDK
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://npcap.com/dist/npcap-sdk-1.13.zip" -OutFile "npcap-sdk.zip"
+          Expand-Archive -Path "npcap-sdk.zip" -DestinationPath "C:\npcap-sdk" -Force
+
+      - name: Configure and Build (Release)
+        shell: pwsh
+        run: |
+          cmake -S cpp -B cpp/build -G "Visual Studio 17 2022" -A x64 `
+            -DCMAKE_PREFIX_PATH="$env:Qt6_DIR" `
+            -DPCAP_INCLUDE_DIR="C:/npcap-sdk/Include" `
+            -DPCAP_LIBRARY="C:/npcap-sdk/Lib/x64/wpcap.lib"
+          cmake --build cpp/build --config Release --parallel
+
+      - name: Deploy Qt DLLs and Package ZIP
+        shell: pwsh
+        run: |
+          $stage = "PcapSanitizerStudio-Cpp-Windows-x64"
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          Copy-Item "cpp/build/Release/PcapSanitizerStudio.exe" -Destination $stage
+          & "$env:Qt6_DIR\bin\windeployqt.exe" --release --no-translations "$stage\PcapSanitizerStudio.exe"
+          New-Item -ItemType Directory -Path "release-assets" -Force | Out-Null
+          Compress-Archive -Path "$stage\*" -DestinationPath "release-assets\PcapSanitizerStudio-Cpp-Windows-x64.zip" -Force
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpp-windows
+          path: release-assets/*
+
+  build-macos:
+    name: Build macOS (Apple Silicon .app ZIP)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Qt 6 and CMake via Homebrew
+        run: |
+          brew install qt@6 cmake ninja
+
+      - name: Configure and Build (Release)
+        run: |
+          QT_PREFIX="$(brew --prefix qt@6)"
+          cmake -S cpp -B cpp/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="${QT_PREFIX}"
+          cmake --build cpp/build --parallel
+
+      - name: Bundle Qt Frameworks and Package ZIP
+        run: |
+          QT_PREFIX="$(brew --prefix qt@6)"
+          "${QT_PREFIX}/bin/macdeployqt" cpp/build/PcapSanitizerStudio.app
+          mkdir -p release-assets
+          ditto -c -k --sequesterRsrc --keepParent cpp/build/PcapSanitizerStudio.app release-assets/PcapSanitizerStudio-Cpp-macOS-arm64.zip
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpp-macos
+          path: release-assets/*
+
+  publish-release:
+    name: Attach C++ Binaries to GitHub Release
+    needs: [build-linux, build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: all-assets
+          merge-multiple: true
+
+      - name: Upload assets to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: all-assets/*
