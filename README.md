@@ -7,6 +7,7 @@
 [![Developer](https://img.shields.io/badge/Developer-Eng.%20Ali%20Al--Kazaly%20(%D8%B9%D9%84%D9%8A%20%D8%B9%D8%A7%D8%B5%D9%81)-0F141F?style=for-the-badge&logo=hackthebox&logoColor=F5C542)](https://www.youtube.com/@aLiGeNiUs.TheHackers)
 [![Languages](https://img.shields.io/badge/UI%20Languages-7%20Languages%20(AR%7CEN%7CFR%7CES%7CRU%7CZH%7CHI)-7C3AED?style=for-the-badge)](#multilang-overview)
 [![Platform](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows%20%7C%20macOS-0284C7?style=for-the-badge)](https://github.com/aLiGeNiUs/pcap-sanitizer-studio/releases)
+[![Docker GHCR](https://img.shields.io/badge/Docker-GHCR%20(amd64%20%7C%20arm64)-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/aLiGeNiUs/pcap-sanitizer-studio/pkgs/container/pcap-sanitizer-studio)
 [![AI Engine](https://img.shields.io/badge/AI%20Engine-Ollama%20Local%20LLM-10B981?style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-38BDF8?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-F5C542?style=for-the-badge&logoColor=black)](LICENSE)
@@ -28,33 +29,34 @@
 <a id="multilang-overview"></a>
 ## 🌐 نبذة موجزة باللغات السبع المدعومة داخل الأداة | 7-Language Quick Overview
 
-يتضمن التطبيق **محوّل لغة فوري مدمج داخل الواجهة الرسومية** يدعم **7 لغات عالمية** مع تبديل تلقائي لاتجاه العرض (`RTL` / `LTR`) وتوليد تقارير الذكاء الاصطناعي المحلي (**Ollama**) بلغة الواجهة المختارة:
+يتضمن التطبيق **محوّل لغة فوري مدمج داخل الواجهة الرسومية** يدعم **7 لغات عالمية** مع تبديل تلقائي لاتجاه العرض (`RTL` / `LTR`) وتوليد تقارير الذكاء الاصطناعي المحلي (**Ollama**) بلغة الواجهة المختارة، بالإضافة إلى حاوية **Docker** رسمية جاهزة للتشغيل الفوري:
 
-* **🇮🇶 العربية (Arabic):** أداة مفتوحة المصدر لتنقية ملفات الشبكة (`PCAP/PCAPNG`) من عناوين IP وMAC وكلمات المرور مع الحفاظ على سلامة تدفق TCP في Wireshark، وتصدير JSON، والتحليل الأمني المحلي عبر Ollama بخصوصية 100%.
-* **🇬🇧 English:** Open-source cross-platform tool to anonymize IP/MAC addresses, perform length-preserving credential redaction without breaking Wireshark TCP streams, export AI-ready JSON, and run offline security triage via local Ollama models.
-* **🇫🇷 Français:** Outil open-source multiplateforme pour anonymiser les fichiers `PCAP/PCAPNG`, masquer les identifiants sans casser les flux TCP dans Wireshark, exporter en JSON et lancer une analyse de sécurité locale avec Ollama.
-* **🇪🇸 Español:** Herramienta multiplataforma de código abierto para anonimizar capturas `PCAP/PCAPNG`, censurar credenciales preservando la longitud de los paquetes TCP en Wireshark, exportar JSON y analizar el tráfico localmente con Ollama.
-* **🇷🇺 Русский:** Открытый кроссплатформенный инструмент для анонимизации IP/MAC в файлах `PCAP/PCAPNG`, безопасного скрытия паролей и токенов без нарушения TCP-потоков Wireshark, экспорта JSON и локального ИИ-анализа через Ollama.
-* **🇨🇳 中文 (简体):** 开源跨平台网络流量脱敏与分析工具，支持一致化匿名 IP/MAC、等长掩码敏感凭据（完整保留 Wireshark TCP 流）、导出 AI 专用 JSON 及本地 Ollama 离线安全分析。
-* **🇮🇳 हिन्दी (Hindi):** ओपन-सोर्स क्रॉस-प्लेटफ़ॉर्म टूल जो `PCAP/PCAPNG` फ़ाइलों से IP/MAC व पासवर्ड सुरक्षित रूप से छिपाता है (Wireshark TCP स्ट्रीम को बिना तोड़े), JSON निर्यात करता है और स्थानीय Ollama AI द्वारा ऑफ़लाइन सुरक्षा विश्लेषण करता है।
+* **🇮🇶 العربية (Arabic):** أداة مفتوحة المصدر لتنقية ملفات الشبكة (`PCAP/PCAPNG`) من عناوين IP وMAC وكلمات المرور مع الحفاظ على سلامة تدفق TCP في Wireshark، وتصدير JSON، والتحليل الأمني المحلي عبر Ollama بخصوصية 100% مع دعم حاويات Docker.
+* **🇬🇧 English:** Open-source cross-platform tool to anonymize IP/MAC addresses, perform length-preserving credential redaction without breaking Wireshark TCP streams, export AI-ready JSON, run offline security triage via local Ollama models, and execute headless via Docker (GHCR).
+* **🇫🇷 Français:** Outil open-source multiplateforme pour anonymiser les fichiers `PCAP/PCAPNG`, masquer les identifiants sans casser les flux TCP dans Wireshark, exporter en JSON, exécuter via Docker et lancer une analyse de sécurité locale avec Ollama.
+* **🇪🇸 Español:** Herramienta multiplataforma de código abierto para anonimizar capturas `PCAP/PCAPNG`, censurar credenciales preservando la longitud de los paquetes TCP en Wireshark, exportar JSON, ejecutar en Docker y analizar el tráfico localmente con Ollama.
+* **🇷🇺 Русский:** Открытый кроссплатформенный инструмент для анонимизации IP/MAC в файлах `PCAP/PCAPNG`, безопасного скрытия паролей и токенов без нарушения TCP-потоков Wireshark, экспорта JSON, запуска в Docker и локального ИИ-анализа через Ollama.
+* **🇨🇳 中文 (简体):** 开源跨平台网络流量脱敏与分析工具，支持一致化匿名 IP/MAC、等长掩码敏感凭据（完整保留 Wireshark TCP 流）、导出 AI 专用 JSON、Docker 容器运行及本地 Ollama 离线安全分析。
+* **🇮🇳 हिन्दी (Hindi):** ओपन-सोर्स क्रॉस-प्लेटफ़ॉर्म टूल जो `PCAP/PCAPNG` फ़ाइलों से IP/MAC व पासवर्ड सुरक्षित रूप से छिपाता है (Wireshark TCP स्ट्रीम को बिना तोड़े), JSON निर्यात करता है, Docker कंटेनर के साथ चलता है और स्थानीय Ollama AI द्वारा ऑफ़लाइन सुरक्षा विश्लेषण करता है।
 
 ---
 
 <a id="arabic-docs"></a>
 # 🇮🇶 الدليل الشامل باللغة العربية
 
-**PCAP Sanitizer Studio** هي أداة سطح مكتب وسطر أوامر مفتوحة المصدر متعددة اللغات (**7 لغات**) مصممة لمحللي الأمن السيبراني، وفاحصي البرمجيات الخبيثة (Malware Analysis)، ومحققين الحوادث الرقمية (DFIR)؛ تعمل على تنقية ملفات الشبكة (`PCAP` / `PCAPNG` / `CAP`) من البيانات الحساسة، وتصديرها بصيغة `JSON`، وتحليلها تلقائياً داخل الواجهة عبر نماذج الذكاء الاصطناعي المحلية (**Ollama**) بخصوصية تامة 100% دون اتصال بالإنترنت.
+**PCAP Sanitizer Studio** هي أداة سطح مكتب وسطر أوامر وحاوية Docker مفتوحة المصدر متعددة اللغات (**7 لغات**) مصممة لمحللي الأمن السيبراني، وفاحصي البرمجيات الخبيثة (Malware Analysis)، ومحققين الحوادث الرقمية (DFIR)؛ تعمل على تنقية ملفات الشبكة (`PCAP` / `PCAPNG` / `CAP`) من البيانات الحساسة، وتصديرها بصيغة `JSON`، وتحليلها تلقائياً داخل الواجهة عبر نماذج الذكاء الاصطناعي المحلية (**Ollama**) بخصوصية تامة 100% دون اتصال بالإنترنت.
 
 ### 📑 فهرس المحتويات (العربية)
 1. [المميزات والقدرات التقنية](#-المميزات-والقدرات-التقنية)
 2. [هيكل ملفات المشروع](#-هيكل-ملفات-المشروع)
 3. [التشغيل السريع عبر النسخ التنفيذية الجاهزة (بدون بايثون)](#-التشغيل-السريع-عبر-النسخ-التنفيذية-الجاهزة-بدون-بايثون)
-4. [التثبيت والتشغيل من الكود المصدري (لجميع الأنظمة)](#-التثبيت-والتشغيل-من-الكود-المصدري-لجميع-الأنظمة)
-5. [تجهيز وربط الذكاء الاصطناعي المحلي (Ollama)](#-تجهيز-وربط-الذكاء-الاصطناعي-المحلي-ollama)
-6. [دليل الاستخدام الشامل (الواجهة الرسومية + سطر الأوامر)](#-دليل-الاستخدام-الشامل-الواجهة-الرسومية--سطر-الأوامر)
-7. [بناء وتغليف الملفات التنفيذية (PyInstaller)](#-بناء-وتغليف-الملفات-التنفيذية-pyinstaller)
-8. [حل المشكلات الشائعة (Troubleshooting)](#-حل-المشكلات-الشائعة-troubleshooting)
-9. [التنبيهات الأمنية والرخصة](#-التنبيهات-الأمنية-والرخصة)
+4. [التشغيل عبر حاوية Docker الرسمية (GHCR)](#-التشغيل-عبر-حاوية-docker-الرسمية-ghcr)
+5. [التثبيت والتشغيل من الكود المصدري (لجميع الأنظمة)](#-التثبيت-والتشغيل-من-الكود-المصدري-لجميع-الأنظمة)
+6. [تجهيز وربط الذكاء الاصطناعي المحلي (Ollama)](#-تجهيز-وربط-الذكاء-الاصطناعي-المحلي-ollama)
+7. [دليل الاستخدام الشامل (الواجهة الرسومية + سطر الأوامر)](#-دليل-الاستخدام-الشامل-الواجهة-الرسومية--سطر-الأوامر)
+8. [بناء وتغليف الملفات التنفيذية (PyInstaller)](#-بناء-وتغليف-الملفات-التنفيذية-pyinstaller)
+9. [حل المشكلات الشائعة (Troubleshooting)](#-حل-المشكلات-الشائعة-troubleshooting)
+10. [التنبيهات الأمنية والرخصة](#-التنبيهات-الأمنية-والرخصة)
 
 ---
 
@@ -63,6 +65,8 @@
 * **🌐 واجهة متعددة اللغات ووضع ملء الشاشة (جديد في v1.2.0):**
   * يدعم التطبيق التبديل الفوري من الشريط العلوي بين **العربية، الإنكليزية، الفرنسية، الإسبانية، الروسية، الصينية، والهندية** مع حفظ اللغة المفضلة تلقائياً، وتبديل اتجاه الواجهة (`RTL` / `LTR`)، وتوجيه نماذج **Ollama** لتوليد التقارير الأمنية بنفس اللغة المختارة.
   * يتضمن زر تبديل وضع ملء الشاشة (**`F11`** مع الخروج عبر **`Esc`**) وإدارة مرنة لتكبير النافذة بالكامل على جميع أنظمة التشغيل.
+* **🐳 حاوية Docker رسمية متعددة المعماريات (GHCR):**
+  * صورة حاوية خفيفة وجاهزة على **GitHub Container Registry** مبنية على `python:3.11-slim` وتضم `Scapy` و`tshark` مسبقاً، وتدعم معماريتي **`linux/amd64`** (معالجات Intel/AMD) و**`linux/arm64`** (معالجات ARM وApple Silicon) لتشغيل التنقية بأمر واحد في بيئات SOC وCI/CD والخوادم.
 * **🔒 إخفاء متسق للعناوين (Consistent IP & MAC Anonymization):**
   * يحوّل عناوين الشبكة الداخلية (`10.x.x.x`، `172.16-31.x.x`، `192.168.x.x`) وعناوين الأجهزة الفيزيائية (`MAC Addresses`) إلى عناوين وهمية ثابتة ومطابقة طوال الملف (`10.250.x.x` و`02:00:00:xx:xx:xx`).
   * يتيح خياراً لإخفاء **عناوين IP العامة** أيضاً (`198.51.x.x`) عند الحاجة، مع استثناء عناوين البث المتعدد (`Multicast`) والـ `Loopback` للحفاظ على سلامة البروتوكولات.
@@ -85,16 +89,19 @@
 pcap-sanitizer-studio/
 ├── .github/
 │   └── workflows/
-│       └── build.yml          # أتمتة بناء النسخ التنفيذية لأنظمة Linux وWindows وmacOS
+│       ├── build.yml           # أتمتة بناء النسخ التنفيذية لأنظمة Linux وWindows وmacOS
+│       └── docker-publish.yml  # أتمتة بناء ونشر حاوية Docker متعددة المعماريات على GHCR
 ├── assets/
-│   └── screenshot.png         # لقطة شاشة الواجهة الرسومية
-├── sanitize_pcap.py           # المحرك الأساسي لتنقية الحزم (قابل للتشغيل المستقل عبر CLI)
-├── pcap_sanitizer_gui.py      # الواجهة الرسومية المتكاملة (PySide6 + 7 Languages + Ollama Client)
-├── PcapSanitizer.spec         # ملف مواصفات تغليف PyInstaller الموحد
-├── requirements.txt           # قائمة اعتماديات بايثون
-├── .gitignore                 # استبعاد البيئات الافتراضية وملفات البناء وحزم الشبكة الحساسة
-├── LICENSE                    # رخصة MIT مفتوحة المصدر
-└── README.md                  # الدليل الشامل ثنائي اللغة للمشروع
+│   └── screenshot.png          # لقطة شاشة الواجهة الرسومية
+├── Dockerfile                  # تعريف بناء حاوية Docker (Python 3.11 Slim + Scapy + tshark)
+├── .dockerignore               # استبعاد الملفات غير اللازمة من سياق بناء Docker
+├── sanitize_pcap.py            # المحرك الأساسي لتنقية الحزم (قابل للتشغيل المستقل عبر CLI أو Docker)
+├── pcap_sanitizer_gui.py       # الواجهة الرسومية المتكاملة (PySide6 + 7 Languages + Ollama Client)
+├── PcapSanitizer.spec          # ملف مواصفات تغليف PyInstaller الموحد
+├── requirements.txt            # قائمة اعتماديات بايثون
+├── .gitignore                  # استبعاد البيئات الافتراضية وملفات البناء وحزم الشبكة الحساسة
+├── LICENSE                     # رخصة MIT مفتوحة المصدر
+└── README.md                   # الدليل الشامل ثنائي اللغة للمشروع
 ```
 
 ---
@@ -108,6 +115,61 @@ pcap-sanitizer-studio/
 | **Windows (64-bit)** | `PcapSanitizer-Windows-x64.exe` | انقر نقراً مزدوجاً على الملف ليعمل مباشرة. *(في حال ظهور تنبيه Windows SmartScreen، اضغط `More info` ثم `Run anyway`)*. |
 | **Linux (Ubuntu / Debian)** | `PcapSanitizer-Linux-x86_64` | افتح الطرفية في مجلد التحميل ونفّذ:<br>`sudo apt install -y libxcb-cursor0`<br>`chmod +x PcapSanitizer-Linux-x86_64`<br>`./PcapSanitizer-Linux-x86_64` |
 | **macOS** | `PcapSanitizer-macOS.zip` | فك الضغط عن الملف، ثم افتح الطرفية لفك قيد Gatekeeper وشغّله:<br>`xattr -cr PcapSanitizer.app`<br>`open PcapSanitizer.app` |
+
+---
+
+## 🐳 التشغيل عبر حاوية Docker الرسمية (GHCR)
+
+لمحللي SOC وفرق DevSecOps والخوادم التي لا تحتوي على واجهة رسومية، يمكنك تشغيل محرك التنقية (`sanitize_pcap.py`) مباشرة عبر **Docker** دون تثبيت بايثون أو `Scapy` أو `tshark` على جهازك. الحاوية مستضافة على **[GitHub Packages (GHCR)](https://github.com/aLiGeNiUs/pcap-sanitizer-studio/pkgs/container/pcap-sanitizer-studio)** وتدعم تلقائياً **`linux/amd64`** و**`linux/arm64`**.
+
+### 1. سحب الصورة الجاهزة (اختياري؛ يُسحب تلقائياً عند أول تشغيل)
+```bash
+# سحب أحدث إصدار مستقر
+docker pull ghcr.io/aligenius/pcap-sanitizer-studio:latest
+
+# أو سحب إصدار محدد برقم النسخة (مثال: 1.2.0)
+docker pull ghcr.io/aligenius/pcap-sanitizer-studio:1.2.0
+```
+
+### 2. التشغيل على Linux و macOS
+انتقل إلى المجلد الذي يحتوي على ملفات الـ `PCAP` ونفّذ أحد الأوامر التالية (يتم ربط مجلدك الحالي بمسار `/data` داخل الحاوية):
+
+```bash
+# عرض دليل خيارات الأداة
+docker run --rm ghcr.io/aligenius/pcap-sanitizer-studio:latest --help
+
+# تنقية ملف وحفظ النسخة الآمنة في نفس المجلد الحالي
+docker run --rm -v "$(pwd):/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+
+# تنقية شاملة مع إخفاء عناوين IP الداخلية والعامة معاً
+docker run --rm -v "$(pwd):/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap --all-ips
+
+# (موصى به على Linux) تشغيل الحاوية بصلاحيات مستخدمك الحالي حتى لا يُحفظ الملف الناتج بملكية root
+docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd):/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+```
+
+### 3. التشغيل على Windows (PowerShell و CMD)
+
+* **عبر PowerShell:**
+  ```powershell
+  docker run --rm -v "${PWD}:/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+
+  # مع إخفاء عناوين IP العامة أيضاً
+  docker run --rm -v "${PWD}:/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap --all-ips
+  ```
+* **عبر موجه الأوامر (CMD):**
+  ```cmd
+  docker run --rm -v "%cd%:/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+  ```
+
+### 4. بناء حاوية Docker محلياً من الكود المصدري
+إذا قمت بتعديل المحرك وأردت بناء الصورة على جهازك مباشرة:
+```bash
+git clone [https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git](https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git)
+cd pcap-sanitizer-studio
+docker build -t pcap-sanitizer-studio:local .
+docker run --rm -v "$(pwd):/data" pcap-sanitizer-studio:local /data/suspicious.pcap /data/suspicious_safe.pcap
+```
 
 ---
 
@@ -222,6 +284,9 @@ pyinstaller --clean --noconfirm PcapSanitizer.spec
 | **عدم توفر `tshark`** | برنامج Wireshark غير مثبّت | الأداة تعمل تلقائياً بمحرك `Scapy` البديل؛ ولتفعيل `tshark` ثبّت حزمة `tshark` أو `Wireshark`. |
 | **تعذر الاتصال بخادم Ollama** | الخدمة متوقفة أو المنفذ مختلف | شغّل `ollama serve` وتأكد أن الرابط في الواجهة هو `http://localhost:11434`. |
 | **منع تشغيل التطبيق على macOS** | حماية Gatekeeper للتطبيقات غير الموقّعة | نفّذ: `xattr -cr PcapSanitizer.app` ثم افتح التطبيق. |
+| **خطأ `denied` أو `unauthorized` عند `docker pull`** | بيانات دخول قديمة ومنتهية مخزّنة لـ `ghcr.io` | نفّذ `docker logout ghcr.io` ثم أعد تنفيذ أمر `docker pull` (الحزمة عامة ولا تتطلب تسجيل دخول). |
+| **الملف الناتج من Docker يظهر بملكية `root` على Linux** | تشغيل الحاوية بالمستخدم الافتراضي `root` | أضف `--user "$(id -u):$(id -g)"` إلى أمر `docker run` ليُحفظ الملف بملكية مستخدمك العادي. |
+| **خطأ عدم العثور على ملف `/data/file.pcap` في Docker** | تشغيل الأمر خارج مجلد الملف أو خطأ في صيغة المسار | تأكد من التواجد داخل مجلد الملف واستخدام `$(pwd)` على Linux/macOS أو `${PWD}` في PowerShell أو `%cd%` في CMD. |
 
 ---
 
@@ -238,18 +303,19 @@ pyinstaller --clean --noconfirm PcapSanitizer.spec
 <a id="english-docs"></a>
 # 🇬🇧 Full Documentation in English
 
-**PCAP Sanitizer Studio** is an open-source, multi-language (**7 languages**) desktop and CLI utility engineered for cybersecurity analysts, malware researchers, and DFIR investigators. It sanitizes network captures (`PCAP` / `PCAPNG` / `CAP`) by anonymizing sensitive addresses and redacting credentials, exports lightweight AI-ready `JSON`, and performs 100% offline security triage directly inside the GUI using local **Ollama** LLMs.
+**PCAP Sanitizer Studio** is an open-source, multi-language (**7 languages**) desktop, CLI, and Docker utility engineered for cybersecurity analysts, malware researchers, and DFIR investigators. It sanitizes network captures (`PCAP` / `PCAPNG` / `CAP`) by anonymizing sensitive addresses and redacting credentials, exports lightweight AI-ready `JSON`, and performs 100% offline security triage directly inside the GUI using local **Ollama** LLMs.
 
 ### 📑 Table of Contents (English)
 1. [Key Features & Technical Capabilities](#-key-features--technical-capabilities)
 2. [Project Structure](#-project-structure)
 3. [Quick Start with Prebuilt Binaries (No Python Required)](#-quick-start-with-prebuilt-binaries-no-python-required)
-4. [Installing & Running from Source (All Operating Systems)](#-installing--running-from-source-all-operating-systems)
-5. [Setting Up Local AI Analysis (Ollama)](#-setting-up-local-ai-analysis-ollama)
-6. [Complete Usage Guide (GUI & CLI)](#-complete-usage-guide-gui--cli)
-7. [Packaging Standalone Binaries (PyInstaller)](#-packaging-standalone-binaries-pyinstaller)
-8. [Troubleshooting](#-troubleshooting)
-9. [Security Notice & License](#-security-notice--license)
+4. [Running via Official Docker Container (GHCR)](#-running-via-official-docker-container-ghcr)
+5. [Installing & Running from Source (All Operating Systems)](#-installing--running-from-source-all-operating-systems)
+6. [Setting Up Local AI Analysis (Ollama)](#-setting-up-local-ai-analysis-ollama)
+7. [Complete Usage Guide (GUI & CLI)](#-complete-usage-guide-gui--cli)
+8. [Packaging Standalone Binaries (PyInstaller)](#-packaging-standalone-binaries-pyinstaller)
+9. [Troubleshooting](#-troubleshooting)
+10. [Security Notice & License](#-security-notice--license)
 
 ---
 
@@ -258,6 +324,8 @@ pyinstaller --clean --noconfirm PcapSanitizer.spec
 * **🌐 Built-In Multi-Language Interface & Fullscreen Mode (New in v1.2.0):**
   * Instant language switching directly from the top toolbar across **Arabic, English, French, Spanish, Russian, Chinese, and Hindi**, with persistent preference storage, automatic **RTL/LTR** layout adaptation, and localized **Ollama** security triage reports.
   * Includes a dedicated fullscreen toggle (**`F11`**, press **`Esc`** to exit) and responsive full-window maximizing across Linux/GNOME, Windows, and macOS.
+* **🐳 Official Multi-Arch Docker Image (GHCR):**
+  * Lightweight, ready-to-run container hosted on **GitHub Container Registry** (`python:3.11-slim` with `Scapy` and `tshark` pre-installed), supporting both **`linux/amd64`** (Intel/AMD) and **`linux/arm64`** (ARM / Apple Silicon) for single-command execution in SOC pipelines, CI/CD, and headless servers.
 * **🔒 Consistent IP & MAC Anonymization:**
   * Deterministically maps private IP ranges (`10.x.x.x`, `172.16–31.x.x`, `192.168.x.x`) and hardware `MAC` addresses to consistent synthetic identifiers (`10.250.x.x` and `02:00:00:xx:xx:xx`) across the entire capture, preserving host-to-host communication graphs.
   * Optional toggle to anonymize **public IP addresses** (`198.51.x.x`) as well, while excluding `Multicast` and `Loopback` addresses to maintain protocol integrity.
@@ -279,16 +347,19 @@ pyinstaller --clean --noconfirm PcapSanitizer.spec
 pcap-sanitizer-studio/
 ├── .github/
 │   └── workflows/
-│       └── build.yml          # Automated cross-platform CI/CD builds (Linux, Windows, macOS)
+│       ├── build.yml           # Automated cross-platform binary builds (Linux, Windows, macOS)
+│       └── docker-publish.yml  # Automated multi-arch Docker build & publish to GHCR
 ├── assets/
-│   └── screenshot.png         # Application GUI screenshot
-├── sanitize_pcap.py           # Core packet sanitization engine (usable standalone via CLI)
-├── pcap_sanitizer_gui.py      # Full desktop GUI (PySide6 + 7 Languages + Ollama Client)
-├── PcapSanitizer.spec         # Unified PyInstaller packaging specification
-├── requirements.txt           # Python dependencies
-├── .gitignore                 # Excludes virtual environments, build artifacts, and PCAP files
-├── LICENSE                    # MIT open-source license
-└── README.md                  # Comprehensive bilingual documentation
+│   └── screenshot.png          # Application GUI screenshot
+├── Dockerfile                  # Docker image definition (Python 3.11 Slim + Scapy + tshark)
+├── .dockerignore               # Excludes unnecessary files from Docker build context
+├── sanitize_pcap.py            # Core packet sanitization engine (CLI & Docker entrypoint)
+├── pcap_sanitizer_gui.py       # Full desktop GUI (PySide6 + 7 Languages + Ollama Client)
+├── PcapSanitizer.spec          # Unified PyInstaller packaging specification
+├── requirements.txt            # Python dependencies
+├── .gitignore                  # Excludes virtual environments, build artifacts, and PCAP files
+├── LICENSE                     # MIT open-source license
+└── README.md                   # Comprehensive bilingual documentation
 ```
 
 ---
@@ -302,6 +373,60 @@ Download the prebuilt binary for your operating system directly from **[Releases
 | **Windows (64-bit)** | `PcapSanitizer-Windows-x64.exe` | Double-click to launch. *(If Windows SmartScreen appears, click `More info` → `Run anyway`)*. |
 | **Linux (Ubuntu / Debian)** | `PcapSanitizer-Linux-x86_64` | Open a terminal in the download folder and run:<br>`sudo apt install -y libxcb-cursor0`<br>`chmod +x PcapSanitizer-Linux-x86_64`<br>`./PcapSanitizer-Linux-x86_64` |
 | **macOS** | `PcapSanitizer-macOS.zip` | Extract the archive, clear Gatekeeper quarantine for unsigned builds, and launch:<br>`xattr -cr PcapSanitizer.app`<br>`open PcapSanitizer.app` |
+
+---
+
+## 🐳 Running via Official Docker Container (GHCR)
+
+For SOC analysts, DevSecOps workflows, and headless servers, run the core CLI sanitization engine directly via **Docker** without installing Python, `Scapy`, or `tshark` locally. Official multi-arch images (`linux/amd64` and `linux/arm64`) are published on **[GitHub Packages (GHCR)](https://github.com/aLiGeNiUs/pcap-sanitizer-studio/pkgs/container/pcap-sanitizer-studio)**.
+
+### 1. Pull the Container Image (Optional; auto-pulled on first run)
+```bash
+# Pull the latest stable image
+docker pull ghcr.io/aligenius/pcap-sanitizer-studio:latest
+
+# Or pin a specific release tag (e.g., 1.2.0)
+docker pull ghcr.io/aligenius/pcap-sanitizer-studio:1.2.0
+```
+
+### 2. Run on Linux & macOS
+Navigate to the directory containing your `PCAP` files and mount it to `/data` inside the container:
+
+```bash
+# Show CLI usage and options
+docker run --rm ghcr.io/aligenius/pcap-sanitizer-studio:latest --help
+
+# Sanitize a capture and save the safe output to the current directory
+docker run --rm -v "$(pwd):/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+
+# Full sanitization including public IP addresses
+docker run --rm -v "$(pwd):/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap --all-ips
+
+# (Recommended on Linux) Preserve host user file ownership instead of root
+docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd):/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+```
+
+### 3. Run on Windows (PowerShell & CMD)
+
+* **PowerShell:**
+  ```powershell
+  docker run --rm -v "${PWD}:/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+
+  # Also anonymize public IP addresses
+  docker run --rm -v "${PWD}:/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap --all-ips
+  ```
+* **Command Prompt (CMD):**
+  ```cmd
+  docker run --rm -v "%cd%:/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+  ```
+
+### 4. Build the Docker Image Locally from Source
+```bash
+git clone [https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git](https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git)
+cd pcap-sanitizer-studio
+docker build -t pcap-sanitizer-studio:local .
+docker run --rm -v "$(pwd):/data" pcap-sanitizer-studio:local /data/suspicious.pcap /data/suspicious_safe.pcap
+```
 
 ---
 
@@ -416,6 +541,9 @@ The compiled executable will be generated inside the `dist/` directory.
 | **`tshark` not found** | Wireshark/TShark not installed or not in `PATH` | The app automatically uses the built-in `Scapy` fallback; install `tshark` / `Wireshark` to enable faster `tshark` extraction. |
 | **Cannot connect to Ollama** | Ollama service stopped or non-default port | Run `ollama serve` and verify the URL field is set to `http://localhost:11434`. |
 | **macOS blocks app launch** | Gatekeeper warning for unsigned apps | Run `xattr -cr PcapSanitizer.app` in Terminal, then open the app. |
+| **`denied` / `unauthorized` on `docker pull`** | Stale or expired cached credentials for `ghcr.io` | Run `docker logout ghcr.io` and retry `docker pull` (public packages require no login). |
+| **Docker output file owned by `root` on Linux** | Container runs as `root` by default | Pass `--user "$(id -u):$(id -g)"` to `docker run` to match your host user permissions. |
+| **`/data/file.pcap` not found in Docker** | Command executed outside target folder or wrong mount syntax | Run from the capture folder using `$(pwd)` on Linux/macOS, `${PWD}` in PowerShell, or `%cd%` in CMD. |
 
 ---
 
