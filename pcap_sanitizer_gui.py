@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PCAP Sanitizer Studio v1.2.0 (Qt / PySide6)
+PCAP Sanitizer Studio v1.3.0 (Qt / PySide6)
 - دعم متعدد اللغات (7 لغات): العربية، الإنكليزية، الفرنسية، الإسبانية، الروسية، الصينية، الهندية
 - تبديل تلقائي لاتجاه الواجهة (RTL / LTR) وحفظ اللغة المفضلة تلقائياً
 - زر تبديل وضع ملء الشاشة (F11) مع دعم الخروج عبر Esc وإصلاح كامل للتكبير على Linux/GNOME
@@ -84,8 +84,8 @@ SUPPORTED_LANGUAGES = [
 
 TRANSLATIONS: dict[str, dict[str, str]] = {
     "ar": {
-        "window_title": "PCAP Sanitizer Studio v1.2.0 – تأمين وتحليل ملفات الشبكة",
-        "header_title": "🛡️ PCAP Sanitizer Studio v1.2.0",
+        "window_title": "PCAP Sanitizer Studio v1.3.0 – تأمين وتحليل ملفات الشبكة",
+        "header_title": "🛡️ PCAP Sanitizer Studio v1.3.0",
         "lang_label": "🌐 اللغة:",
         "btn_fullscreen": "⛶ ملء الشاشة (F11)",
         "btn_exit_fullscreen": "🗗 خروج من ملء الشاشة (F11)",
@@ -169,8 +169,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "exc_body": "حدث خطأ أثناء تشغيل الأداة:\n{err}\n\n{details}",
     },
     "en": {
-        "window_title": "PCAP Sanitizer Studio v1.2.0 – Network Capture Sanitization & AI Triage",
-        "header_title": "🛡️ PCAP Sanitizer Studio v1.2.0",
+        "window_title": "PCAP Sanitizer Studio v1.3.0 – Network Capture Sanitization & AI Triage",
+        "header_title": "🛡️ PCAP Sanitizer Studio v1.3.0",
         "lang_label": "🌐 Language:",
         "btn_fullscreen": "⛶ Fullscreen (F11)",
         "btn_exit_fullscreen": "🗗 Exit Fullscreen (F11)",
@@ -254,8 +254,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "exc_body": "An unexpected error occurred:\n{err}\n\n{details}",
     },
     "fr": {
-        "window_title": "PCAP Sanitizer Studio v1.2.0 – Anonymisation PCAP & Analyse IA Locale",
-        "header_title": "🛡️ PCAP Sanitizer Studio v1.2.0",
+        "window_title": "PCAP Sanitizer Studio v1.3.0 – Anonymisation PCAP & Analyse IA Locale",
+        "header_title": "🛡️ PCAP Sanitizer Studio v1.3.0",
         "lang_label": "🌐 Langue :",
         "btn_fullscreen": "⛶ Plein écran (F11)",
         "btn_exit_fullscreen": "🗗 Quitter plein écran (F11)",
@@ -339,8 +339,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "exc_body": "Une erreur est survenue lors de l'exécution :\n{err}\n\n{details}",
     },
     "es": {
-        "window_title": "PCAP Sanitizer Studio v1.2.0 – Sanitización PCAP y Análisis IA Local",
-        "header_title": "🛡️ PCAP Sanitizer Studio v1.2.0",
+        "window_title": "PCAP Sanitizer Studio v1.3.0 – Sanitización PCAP y Análisis IA Local",
+        "header_title": "🛡️ PCAP Sanitizer Studio v1.3.0",
         "lang_label": "🌐 Idioma:",
         "btn_fullscreen": "⛶ Pantalla completa (F11)",
         "btn_exit_fullscreen": "🗗 Salir pantalla completa (F11)",
@@ -424,8 +424,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "exc_body": "Ocurrió un error inesperado:\n{err}\n\n{details}",
     },
     "ru": {
-        "window_title": "PCAP Sanitizer Studio v1.2.0 – Очистка PCAP и Локальный ИИ-анализ",
-        "header_title": "🛡️ PCAP Sanitizer Studio v1.2.0",
+        "window_title": "PCAP Sanitizer Studio v1.3.0 – Очистка PCAP и Локальный ИИ-анализ",
+        "header_title": "🛡️ PCAP Sanitizer Studio v1.3.0",
         "lang_label": "🌐 Язык:",
         "btn_fullscreen": "⛶ Полный экран (F11)",
         "btn_exit_fullscreen": "🗗 Обычный режим (F11)",
@@ -509,8 +509,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "exc_body": "Произошла ошибка при работе приложения:\n{err}\n\n{details}",
     },
     "zh": {
-        "window_title": "PCAP Sanitizer Studio v1.2.0 – 网络流量脱敏与本地 AI 分析",
-        "header_title": "🛡️ PCAP Sanitizer Studio v1.2.0",
+        "window_title": "PCAP Sanitizer Studio v1.3.0 – 网络流量脱敏与本地 AI 分析",
+        "header_title": "🛡️ PCAP Sanitizer Studio v1.3.0",
         "lang_label": "🌐 语言:",
         "btn_fullscreen": "⛶ 全屏 (F11)",
         "btn_exit_fullscreen": "🗗 退出全屏 (F11)",
@@ -594,8 +594,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "exc_body": "运行过程中发生错误:\n{err}\n\n{details}",
     },
     "hi": {
-        "window_title": "PCAP Sanitizer Studio v1.2.0 – नेटवर्क कैप्चर सुरक्षा और स्थानीय AI विश्लेषण",
-        "header_title": "🛡️ PCAP Sanitizer Studio v1.2.0",
+        "window_title": "PCAP Sanitizer Studio v1.3.0 – नेटवर्क कैप्चर सुरक्षा और स्थानीय AI विश्लेषण",
+        "header_title": "🛡️ PCAP Sanitizer Studio v1.3.0",
         "lang_label": "🌐 भाषा:",
         "btn_fullscreen": "⛶ फ़ुलस्क्रीन (F11)",
         "btn_exit_fullscreen": "🗗 फ़ुलस्क्रीन बंद करें (F11)",

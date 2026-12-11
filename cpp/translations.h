@@ -21,8 +21,8 @@ inline const QVector<QPair<QString, QString>>& supportedLanguages() {
 inline QString trKey(const QString& lang, const QString& key) {
     static const QMap<QString, QMap<QString, QString>> dict = {
         {"ar", {
-            {"window_title", "PCAP Sanitizer Studio v1.2.0 (C++ / Qt6) – تأمين وتحليل ملفات الشبكة"},
-            {"header_title", "🛡️ PCAP Sanitizer Studio v1.2.0 (Native C++)"},
+            {"window_title", "PCAP Sanitizer Studio v1.3.0 (C++ / Qt6) – تأمين وتحليل ملفات الشبكة"},
+            {"header_title", "🛡️ PCAP Sanitizer Studio v1.3.0 (Native C++)"},
             {"lang_label", "🌐 اللغة:"},
             {"btn_fullscreen", "⛶ ملء الشاشة (F11)"},
             {"btn_exit_fullscreen", "🗗 خروج من ملء الشاشة (F11)"},
@@ -79,8 +79,8 @@ inline QString trKey(const QString& lang, const QString& key) {
             {"ollama_prompt", "أنت محلل أمن سيبراني خبير في تحليل حركة الشبكات (Network Forensics & Malware Analysis). حلل بيانات حزم الشبكة بصيغة JSON التالية بدقة ووضوح باللغة العربية، وقدّم تقريراً منظماً يتضمن:\n1. ملخص عام لطبيعة الاتصالات والبروتوكولات الظاهرة.\n2. أي مؤشرات اختراق أو سلوك مشبوه (C2، استعلامات DNS غريبة، منافذ غير اعتيادية) مع ذكر رقم الحزمة (frame) وعنوان IP.\n3. فلاتر Wireshark مقترحة للتحقق اليدوي.\n4. التوصيات الأمنية المختصرة.\n\nبيانات الشبكة (JSON):\n"}
         }},
         {"en", {
-            {"window_title", "PCAP Sanitizer Studio v1.2.0 (C++ / Qt6) – Network Sanitization & AI Triage"},
-            {"header_title", "🛡️ PCAP Sanitizer Studio v1.2.0 (Native C++)"},
+            {"window_title", "PCAP Sanitizer Studio v1.3.0 (C++ / Qt6) – Network Sanitization & AI Triage"},
+            {"header_title", "🛡️ PCAP Sanitizer Studio v1.3.0 (Native C++)"},
             {"lang_label", "🌐 Language:"},
             {"btn_fullscreen", "⛶ Fullscreen (F11)"},
             {"btn_exit_fullscreen", "🗗 Exit Fullscreen (F11)"},
@@ -137,8 +137,8 @@ inline QString trKey(const QString& lang, const QString& key) {
             {"ollama_prompt", "You are an expert cybersecurity analyst specializing in Network Forensics and Malware Analysis. Analyze the following JSON network packet data clearly in English and provide a structured report containing:\n1. Executive summary of observed traffic and protocols.\n2. Indicators of Compromise (IoCs) or suspicious behavior (C2, unusual DNS, non-standard ports) citing frame numbers and IPs.\n3. Recommended Wireshark display filters for verification.\n4. Concise security recommendations.\n\nNetwork Data (JSON):\n"}
         }},
         {"fr", {
-            {"window_title", "PCAP Sanitizer Studio v1.2.0 (C++ / Qt6) – Anonymisation PCAP & IA Locale"},
-            {"header_title", "🛡️ PCAP Sanitizer Studio v1.2.0 (C++ Natif)"},
+            {"window_title", "PCAP Sanitizer Studio v1.3.0 (C++ / Qt6) – Anonymisation PCAP & IA Locale"},
+            {"header_title", "🛡️ PCAP Sanitizer Studio v1.3.0 (C++ Natif)"},
             {"lang_label", "🌐 Langue :"},
             {"btn_fullscreen", "⛶ Plein écran (F11)"},
             {"btn_exit_fullscreen", "🗗 Quitter plein écran (F11)"},
@@ -160,8 +160,8 @@ inline QString trKey(const QString& lang, const QString& key) {
             {"ollama_prompt", "Vous êtes un expert en criminalistique réseau. Analysez les données JSON suivantes en français : 1) Résumé du trafic, 2) Indicateurs suspects (IoC, C2, DNS, ports) avec numéros de trame et IP, 3) Filtres Wireshark recommandés, 4) Recommandations.\n\nDonnées réseau (JSON) :\n"}
         }},
         {"es", {
-            {"window_title", "PCAP Sanitizer Studio v1.2.0 (C++ / Qt6) – Sanitización PCAP e IA Local"},
-            {"header_title", "🛡️ PCAP Sanitizer Studio v1.2.0 (C++ Nativo)"},
+            {"window_title", "PCAP Sanitizer Studio v1.3.0 (C++ / Qt6) – Sanitización PCAP e IA Local"},
+            {"header_title", "🛡️ PCAP Sanitizer Studio v1.3.0 (C++ Nativo)"},
             {"lang_label", "🌐 Idioma:"},
             {"btn_fullscreen", "⛶ Pantalla completa (F11)"},
             {"btn_exit_fullscreen", "🗗 Salir pantalla completa (F11)"},
@@ -183,8 +183,8 @@ inline QString trKey(const QString& lang, const QString& key) {
             {"ollama_prompt", "Eres un analista experto en ciberseguridad y análisis forense de redes. Analiza estos datos JSON en español: 1) Resumen del tráfico, 2) IoCs o actividad sospechosa citando frame e IP, 3) Filtros Wireshark, 4) Recomendaciones.\n\nDatos de red (JSON):\n"}
         }},
         {"ru", {
-            {"window_title", "PCAP Sanitizer Studio v1.2.0 (C++ / Qt6) – Очистка PCAP и ИИ-анализ"},
-            {"header_title", "🛡️ PCAP Sanitizer Studio v1.2.0 (C++)"},
+            {"window_title", "PCAP Sanitizer Studio v1.3.0 (C++ / Qt6) – Очистка PCAP и ИИ-анализ"},
+            {"header_title", "🛡️ PCAP Sanitizer Studio v1.3.0 (C++)"},
             {"lang_label", "🌐 Язык:"},
             {"btn_fullscreen", "⛶ Полный экран (F11)"},
             {"btn_exit_fullscreen", "🗗 Обычный режим (F11)"},
@@ -206,8 +206,8 @@ inline QString trKey(const QString& lang, const QString& key) {
             {"ollama_prompt", "Вы эксперт по сетевой криминалистике. Проанализируйте сетевые данные JSON на русском языке: 1) Резюме трафика, 2) IoC и подозрительная активность с номерами кадров и IP, 3) Фильтры Wireshark, 4) Рекомендации.\n\nСетевые данные (JSON):\n"}
         }},
         {"zh", {
-            {"window_title", "PCAP Sanitizer Studio v1.2.0 (C++ / Qt6) – 流量脱敏与本地 AI 分析"},
-            {"header_title", "🛡️ PCAP Sanitizer Studio v1.2.0 (原生 C++)"},
+            {"window_title", "PCAP Sanitizer Studio v1.3.0 (C++ / Qt6) – 流量脱敏与本地 AI 分析"},
+            {"header_title", "🛡️ PCAP Sanitizer Studio v1.3.0 (原生 C++)"},
             {"lang_label", "🌐 语言:"},
             {"btn_fullscreen", "⛶ 全屏 (F11)"},
             {"btn_exit_fullscreen", "🗗 退出全屏 (F11)"},
@@ -229,8 +229,8 @@ inline QString trKey(const QString& lang, const QString& key) {
             {"ollama_prompt", "你是网络取证与恶意软件分析专家。请使用简体中文分析以下 JSON 流量数据，给出：1) 流量与协议摘要；2) 可疑行为及 IoC（注明帧号与 IP）；3) 推荐的 Wireshark 过滤器；4) 安全建议。\n\n网络数据 (JSON):\n"}
         }},
         {"hi", {
-            {"window_title", "PCAP Sanitizer Studio v1.2.0 (C++ / Qt6) – नेटवर्क सुरक्षा व स्थानीय AI"},
-            {"header_title", "🛡️ PCAP Sanitizer Studio v1.2.0 (Native C++)"},
+            {"window_title", "PCAP Sanitizer Studio v1.3.0 (C++ / Qt6) – नेटवर्क सुरक्षा व स्थानीय AI"},
+            {"header_title", "🛡️ PCAP Sanitizer Studio v1.3.0 (Native C++)"},
             {"lang_label", "🌐 भाषा:"},
             {"btn_fullscreen", "⛶ फ़ुलस्क्रीन (F11)"},
             {"btn_exit_fullscreen", "🗗 फ़ुलस्क्रीन बंद करें (F11)"},
