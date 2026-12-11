@@ -89,12 +89,30 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          $stage = "PcapSanitizerStudio-Cpp-Windows-x64"
+          $stage = Join-Path $PWD "PcapSanitizerStudio-Cpp-Windows-x64"
           New-Item -ItemType Directory -Path $stage -Force | Out-Null
-          Copy-Item "cpp/build/Release/PcapSanitizerStudio.exe" -Destination $stage
-          $windeploy = Join-Path $env:Qt6_DIR "bin\windeployqt.exe"
-          if (-not (Test-Path $windeploy)) { $windeploy = (Get-Command windeployqt.exe).Source }
-          & $windeploy --release --no-translations --compiler-runtime "$stage\PcapSanitizerStudio.exe"
+
+          $exe = Get-ChildItem -Path "cpp/build" -Filter "PcapSanitizerStudio.exe" -Recurse | Select-Object -First 1
+          if (-not $exe) { throw "PcapSanitizerStudio.exe not found under cpp/build" }
+          Copy-Item $exe.FullName -Destination $stage -Force
+
+          $windeploy = $null
+          if ($env:Qt6_DIR) {
+            $c = Join-Path $env:Qt6_DIR "bin\windeployqt.exe"
+            if (Test-Path $c) { $windeploy = $c }
+          }
+          if (-not $windeploy) {
+            $cmd = Get-Command windeployqt.exe -ErrorAction SilentlyContinue
+            if ($cmd) { $windeploy = $cmd.Source }
+          }
+          if (-not $windeploy) { throw "windeployqt.exe not found" }
+
+          $env:PATH = "$(Split-Path $windeploy);$env:PATH"
+          Write-Host "Using windeployqt: $windeploy"
+          $targetExe = Join-Path $stage "PcapSanitizerStudio.exe"
+          & $windeploy --release --no-translations --no-compiler-runtime --no-opengl-sw "$targetExe"
+          if ($LASTEXITCODE -ne 0) { throw "windeployqt failed with exit code $LASTEXITCODE" }
+
           New-Item -ItemType Directory -Path "release-assets" -Force | Out-Null
           Compress-Archive -Path "$stage\*" -DestinationPath "release-assets\PcapSanitizerStudio-Cpp-Windows-x64.zip" -Force
 
