@@ -144,7 +144,7 @@ sudo apt update
 sudo apt install -y git build-essential cmake ninja-build qt6-base-dev libpcap-dev dpkg-dev tshark
 
 # استنساخ المستودع وبناء النسخة الأصلية
-git clone [https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git](https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git)
+git clone https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git
 cd pcap-sanitizer-studio
 cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
 cmake --build cpp/build -j"$(nproc)"
@@ -238,7 +238,7 @@ docker run --rm -v "$(pwd):/data" pcap-sanitizer-studio:local /data/suspicious.p
 ### الخطوة 2: تشغيل البيئة الافتراضية
 * **Linux و macOS:**
   ```bash
-  git clone [https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git](https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git)
+  git clone https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git
   cd pcap-sanitizer-studio
   python3 -m venv pcap_env
   source pcap_env/bin/activate
@@ -247,7 +247,7 @@ docker run --rm -v "$(pwd):/data" pcap-sanitizer-studio:local /data/suspicious.p
   ```
 * **Windows (PowerShell):**
   ```powershell
-  git clone [https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git](https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git)
+  git clone https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git
   cd pcap-sanitizer-studio
   python -m venv pcap_env
   .\pcap_env\Scripts\Activate.ps1
@@ -348,4 +348,264 @@ python3 sanitize_pcap.py suspicious.pcap suspicious_safe.pcap --all-ips
   * Full **IPv4 / TCP / UDP checksum recalculation** after address anonymization or payload redaction, asynchronous **Ollama** token streaming via `QNetworkAccessManager`, and a built-in native `libpcap` JSON fallback when `tshark` is absent.
 * **🌐 7-Language UI & Fullscreen Mode:**
   * Instant switching across **🇮🇶 Arabic, English, French, Spanish, Russian, Chinese, and Hindi** with saved preferences, automatic **RTL/LTR** layout adaptation, and localized **Ollama** security reports.
-  * Dedicated fullscreen toggle (**`F11`**, press **`Esc`** to exit) and reliable full-window maximize behavior on GNOME
+  * Dedicated fullscreen toggle (**`F11`**, press **`Esc`** to exit) and reliable full-window maximize behavior on GNOME/Wayland/X11, Windows, and macOS.
+* **🐳 Official Multi-Arch Docker Image (GHCR):**
+  * Lightweight container (`python:3.11-slim` + `Scapy` + `tshark`) supporting **`linux/amd64`** and **`linux/arm64`** for headless SOC pipelines and CI/CD.
+* **🔒 Consistent IP & MAC Anonymization:**
+  * Deterministically maps private IPv4 ranges (`10.x.x.x`, `172.16–31.x.x`, `192.168.x.x`) and `MAC` addresses to consistent synthetic values (`10.250.x.x`, `02:00:00:xx:xx:xx`), with optional public IP masking (`198.51.x.x`) while preserving `Multicast` and `Loopback` traffic.
+* **✂️ Length-Preserving Payload Redaction:**
+  * Masks `Cookie`, `Set-Cookie`, `Authorization`, `X-API-Key`, form/URL/`JSON` credentials (`password`, `token`, `secret`, `session_id`), and cleartext `USER`/`PASS` commands with `*` characters of the **exact original byte length** to preserve Wireshark **Follow TCP Stream** integrity.
+* **📂 Batch Processing + AI-Ready JSON + Local Ollama Triage:**
+  * Drag-and-drop batch processing in background `QThread` workers, 15-field `tshark` JSON export (with native fallback), live streamed **Ollama** security reports (summary, IoCs, frame numbers, Wireshark filters), and one-click Markdown (`.md`) export.
+
+---
+
+<a id="structure-en"></a>
+## 📁 Project Structure
+
+```text
+pcap-sanitizer-studio/
+├── .github/
+│   └── workflows/
+│       ├── build-cpp.yml       # Automated Native C++17/Qt6 CI builds (Linux .deb/.tar.gz, Windows .zip, macOS .app)
+│       ├── build.yml           # Automated Python PyInstaller CI builds (Linux, Windows, macOS)
+│       └── docker-publish.yml  # Automated multi-arch Docker build & publish to GHCR
+├── cpp/
+│   ├── CMakeLists.txt          # CMake build configuration & CPack .deb generator
+│   ├── main.cpp                # Application entrypoint
+│   ├── mainwindow.h / .cpp     # Qt6 GUI & asynchronous Ollama HTTP streaming client
+│   ├── sanitizer.h / .cpp      # Native libpcap sanitizer, checksum recalculation & JSON fallback
+│   └── translations.h          # 7-language dictionary (using Iraqi flag 🇮🇶 for Arabic)
+├── assets/
+│   └── screenshot.png          # Application GUI screenshot
+├── Dockerfile                  # Docker image definition (Python 3.11 Slim + Scapy + tshark)
+├── .dockerignore               # Excludes non-container files from build context
+├── sanitize_pcap.py            # Python core packet sanitization engine (CLI & Docker entrypoint)
+├── pcap_sanitizer_gui.py       # Python desktop GUI (PySide6 + 7 Languages + Ollama Client)
+├── PcapSanitizer.spec          # PyInstaller build specification
+├── requirements.txt            # Python dependencies
+├── LICENSE                     # MIT open-source license
+└── README.md                   # Comprehensive bilingual documentation
+```
+
+---
+
+<a id="binaries-en"></a>
+## ⚡ Quick Start with Prebuilt Releases (Native C++ & Python)
+
+Download prebuilt releases directly from **[Releases](https://github.com/aLiGeNiUs/pcap-sanitizer-studio/releases)**:
+
+### 1. Native C++17 / Qt6 Edition (Recommended – Fastest & Lightest)
+
+| Operating System | File to Download | Installation & Run |
+| :--- | :--- | :--- |
+| **Linux (Ubuntu 24.04 / Debian `.deb`)** | `PcapSanitizerStudio-Cpp-Linux-x86_64.deb` | Install via `apt` to resolve Qt6/libpcap dependencies automatically:<br>`sudo apt install ./PcapSanitizerStudio-Cpp-Linux-x86_64.deb`<br>`PcapSanitizerStudio` |
+| **Linux (Archive)** | `PcapSanitizerStudio-Cpp-Linux-x86_64.tar.gz` | `tar -xzf PcapSanitizerStudio-Cpp-Linux-x86_64.tar.gz`<br>`./PcapSanitizerStudio` |
+| **Windows (64-bit Portable)** | `PcapSanitizerStudio-Cpp-Windows-x64.zip` | Extract and run `PcapSanitizerStudio.exe`. *(Requires [Npcap](https://npcap.com/) or Wireshark installed for `wpcap.dll`)*. |
+| **macOS (Apple Silicon)** | `PcapSanitizerStudio-Cpp-macOS-arm64.zip` | Extract, remove Gatekeeper quarantine, and launch:<br>`xattr -cr PcapSanitizerStudio.app`<br>`open PcapSanitizerStudio.app` |
+
+### 2. Python Standalone Edition (PyInstaller – No Qt6/Npcap Setup Required)
+
+| Operating System | File to Download | How to Run |
+| :--- | :--- | :--- |
+| **Windows (64-bit)** | `PcapSanitizer-Windows-x64.exe` | Double-click to run *(click `More info` → `Run anyway` if SmartScreen appears)*. |
+| **Linux (Ubuntu / Debian)** | `PcapSanitizer-Linux-x86_64` | `sudo apt install -y libxcb-cursor0 && chmod +x PcapSanitizer-Linux-x86_64 && ./PcapSanitizer-Linux-x86_64` |
+| **macOS** | `PcapSanitizer-macOS.zip` | `xattr -cr PcapSanitizer.app && open PcapSanitizer.app` |
+
+---
+
+<a id="native-cpp-en"></a>
+## ⚙️ Building the Native C++17 / Qt6 Edition & `.deb` Package from Source
+
+### 1. Linux (Ubuntu / Debian / Kali)
+```bash
+# Install native compiler, Qt6, libpcap, and packaging tools
+sudo apt update
+sudo apt install -y git build-essential cmake ninja-build qt6-base-dev libpcap-dev dpkg-dev tshark
+
+# Clone and compile Release build
+git clone https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git
+cd pcap-sanitizer-studio
+cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
+cmake --build cpp/build -j"$(nproc)"
+
+# Launch directly
+./cpp/build/PcapSanitizerStudio
+```
+
+**Package and install the `.deb` locally with CPack:**
+```bash
+cpack --config cpp/build/CPackConfig.cmake -B cpp/dist
+sudo apt install ./cpp/dist/pcap-sanitizer-studio_1.3.0_amd64.deb
+PcapSanitizerStudio
+```
+
+### 2. macOS (Homebrew)
+```bash
+brew install qt@6 cmake ninja
+cmake -S cpp -B cpp/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt@6)"
+cmake --build cpp/build --parallel
+open cpp/build/PcapSanitizerStudio.app
+```
+
+### 3. Windows (MSVC 2022 + Qt6 + Npcap SDK)
+```powershell
+cmake -S cpp -B cpp/build -G "Visual Studio 17 2022" -A x64 `
+  -DCMAKE_PREFIX_PATH="C:/Qt/6.8.1/msvc2022_64" `
+  -DPCAP_INCLUDE_DIR="C:/npcap-sdk/Include" `
+  -DPCAP_LIBRARY="C:/npcap-sdk/Lib/x64/wpcap.lib"
+cmake --build cpp/build --config Release --parallel
+```
+
+---
+
+<a id="docker-en"></a>
+## 🐳 Running via Official Docker Container (GHCR)
+
+Run the headless CLI sanitizer without local Python or `tshark` dependencies via **[GitHub Packages (GHCR)](https://github.com/aLiGeNiUs/pcap-sanitizer-studio/pkgs/container/pcap-sanitizer-studio)** (`linux/amd64` & `linux/arm64`):
+
+### 1. Pull Image (Optional)
+```bash
+docker pull ghcr.io/aligenius/pcap-sanitizer-studio:latest
+# Or pin a specific version
+docker pull ghcr.io/aligenius/pcap-sanitizer-studio:1.3.0
+```
+
+### 2. Run on Linux & macOS
+```bash
+# Show CLI options
+docker run --rm ghcr.io/aligenius/pcap-sanitizer-studio:latest --help
+
+# Sanitize capture in the current working directory
+docker run --rm -v "$(pwd):/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+
+# Full sanitization including public IP addresses
+docker run --rm -v "$(pwd):/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap --all-ips
+
+# (Recommended on Linux) Preserve host user file ownership
+docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd):/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+```
+
+### 3. Run on Windows (PowerShell & CMD)
+```powershell
+# PowerShell
+docker run --rm -v "${PWD}:/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+```
+```cmd
+:: CMD
+docker run --rm -v "%cd%:/data" ghcr.io/aligenius/pcap-sanitizer-studio:latest /data/suspicious.pcap /data/suspicious_safe.pcap
+```
+
+### 4. Build Docker Image Locally
+```bash
+docker build -t pcap-sanitizer-studio:local .
+docker run --rm -v "$(pwd):/data" pcap-sanitizer-studio:local /data/suspicious.pcap /data/suspicious_safe.pcap
+```
+
+---
+
+<a id="python-source-en"></a>
+## 🐍 Installing & Running from Python Source
+
+### Step 1: System Prerequisites
+* **Linux (Ubuntu / Debian / Kali):**
+  ```bash
+  sudo apt update && sudo apt install -y git python3 python3-pip python3-venv libxcb-cursor0 tshark
+  ```
+* **macOS:** `brew install python git wireshark`
+* **Windows:** Install [Python 3.10+](https://www.python.org/downloads/) (**Add Python to PATH**), [Git](https://git-scm.com/download/win), and optionally [Wireshark](https://www.wireshark.org/).
+
+### Step 2: Virtual Environment & Launch
+* **Linux & macOS:**
+  ```bash
+  git clone https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git
+  cd pcap-sanitizer-studio
+  python3 -m venv pcap_env
+  source pcap_env/bin/activate
+  pip install --upgrade pip && pip install -r requirements.txt
+  python3 pcap_sanitizer_gui.py
+  ```
+* **Windows (PowerShell):**
+  ```powershell
+  git clone https://github.com/aLiGeNiUs/pcap-sanitizer-studio.git
+  cd pcap-sanitizer-studio
+  python -m venv pcap_env
+  .\pcap_env\Scripts\Activate.ps1
+  pip install --upgrade pip; pip install -r requirements.txt
+  python pcap_sanitizer_gui.py
+  ```
+
+*(Package locally via PyInstaller: `pyinstaller --clean --noconfirm PcapSanitizer.spec`)*
+
+---
+
+<a id="ollama-en"></a>
+## 🤖 Setting Up Local AI Analysis (Ollama)
+
+1. **Install Ollama:**
+   * **Linux:** `curl -fsSL https://ollama.com/install.sh | sh`
+   * **Windows & macOS:** Download from [ollama.com/download](https://ollama.com/download).
+2. **Pull a Local Model:**
+   ```bash
+   ollama pull qwen2.5-coder:3b   # Lightweight & fast (8GB RAM friendly)
+   ollama pull llama3.2           # Balanced security triage
+   ```
+3. **Connect Inside the App:** Ensure Ollama is running (`ollama serve` on Linux) and click **Refresh Models** in the Ollama bar.
+
+---
+
+<a id="usage-en"></a>
+## 🚀 Complete Usage Guide (GUI & CLI)
+
+### 1. Desktop GUI Workflow (C++ Qt6 or Python)
+1. Pick your language from the **`🌐 Language`** menu and optionally toggle **`⛶ Fullscreen (F11)`**.
+2. Drag and drop one or more `.pcap` / `.pcapng` / `.cap` files into the drop zone or click **Select PCAP Files**.
+3. Toggle **Also anonymize public IP addresses**, **Auto-export JSON**, and **Auto-analyze via Ollama** as needed.
+4. Click **Analyze JSON via Ollama** to stream the report in real time and save it via **Save Report (`.md`)**.
+
+### 2. Command-Line Interface (`CLI`)
+```bash
+# Sanitize capture (private IPs/MACs + credentials/cookies)
+python3 sanitize_pcap.py suspicious.pcap suspicious_safe.pcap
+
+# Full sanitization including public IP addresses
+python3 sanitize_pcap.py suspicious.pcap suspicious_safe.pcap --all-ips
+```
+
+---
+
+<a id="troubleshooting-en"></a>
+## 🔧 Troubleshooting
+
+| Issue | Cause | Solution |
+| :--- | :--- | :--- |
+| **`OpenType support missing for "Ubuntu Sans", script 11` in C++ edition** | Default system font lacks Devanagari OpenType tables for the Hindi label (harmless Qt notice) | Install Noto fonts (`sudo apt install -y fonts-noto-core fonts-noto-color-emoji`) or launch with `QT_LOGGING_RULES="qt.text.font.db=false" PcapSanitizerStudio`. |
+| **Missing `wpcap.dll` in Windows C++ build** | Packet capture runtime is not installed | Install [Npcap](https://npcap.com/) (or Wireshark) with **WinPcap API-compatible Mode** enabled. |
+| **`error: externally-managed-environment`** with `pip` on Ubuntu | PEP 668 system Python protection | Create and activate a virtual environment (`python3 -m venv pcap_env && source pcap_env/bin/activate`). |
+| **`qt.qpa.plugin: Could not load the Qt platform plugin "xcb"`** | Missing Qt XCB cursor library on Linux | Run: `sudo apt update && sudo apt install -y libxcb-cursor0`. |
+| **Cannot connect to Ollama** | Service stopped or non-default port | Run `ollama serve` and verify the URL is `http://localhost:11434`. |
+| **macOS blocks app launch** | Gatekeeper quarantine on unsigned builds | Run `xattr -cr PcapSanitizerStudio.app` and reopen. |
+| **`denied` / `unauthorized` on `docker pull`** | Stale cached credentials for `ghcr.io` | Run `docker logout ghcr.io` and retry `docker pull`. |
+| **Docker output file owned by `root` on Linux** | Container runs as `root` by default | Pass `--user "$(id -u):$(id -g)"` to `docker run`. |
+
+---
+
+<a id="license-en"></a>
+## ⚠️ Security Notice & License
+
+> [!WARNING]
+> **Security Disclaimer:** While this tool automatically masks common credential patterns (`Cookies`, `Tokens`, `API Keys`, passwords) and anonymizes network addresses, custom protocols or `DNS` payloads may still contain internal hostnames. Always perform a quick manual review in **Wireshark** before sharing sanitized captures externally.
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+
+### 👨‍💻 Developed by: Eng. Ali Al-Kazaly (المهندس علي عاصف)
+
+[![Copyright](https://img.shields.io/badge/%C2%A9%202026%20The%20hackers-Ali%20Al--Kazaly%20(%D8%B9%D9%84%D9%8A%20%D8%B9%D8%A7%D8%B5%D9%81)%20%E2%80%93%20aLi%20GeNiUs-000000?style=for-the-badge&labelColor=0F141F&color=000000)](https://www.youtube.com/@aLiGeNiUs.TheHackers)
+<br>
+[![YouTube](https://img.shields.io/badge/YouTube-@aLiGeNiUs.TheHackers-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@aLiGeNiUs.TheHackers)
+
+</div>
