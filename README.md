@@ -15,7 +15,7 @@
 
 **📌 الانتقال السريع للدليل الكامل | Quick Documentation Jump:**
 <br>
-**[🇸🇦 الدليل الشامل باللغة العربية](#-الدليل-الشامل-باللغة-العربية)** &nbsp;|&nbsp; **[🇬🇧 Full Documentation in English](#-full-documentation-in-english)**
+**[🇮🇶 الدليل الشامل باللغة العربية](#arabic-docs)** &nbsp;|&nbsp; **[🇬🇧 Full Documentation in English](#english-docs)**
 
 <br>
 
@@ -30,7 +30,7 @@
 
 يتضمن التطبيق **محوّل لغة فوري مدمج داخل الواجهة الرسومية** يدعم **7 لغات عالمية** مع تبديل تلقائي لاتجاه العرض (`RTL` / `LTR`) وتوليد تقارير الذكاء الاصطناعي المحلي (**Ollama**) بلغة الواجهة المختارة:
 
-* **🇸🇦 العربية (Arabic):** أداة مفتوحة المصدر لتنقية ملفات الشبكة (`PCAP/PCAPNG`) من عناوين IP وMAC وكلمات المرور مع الحفاظ على سلامة تدفق TCP في Wireshark، وتصدير JSON، والتحليل الأمني المحلي عبر Ollama بخصوصية 100%.
+* **🇮🇶 العربية (Arabic):** أداة مفتوحة المصدر لتنقية ملفات الشبكة (`PCAP/PCAPNG`) من عناوين IP وMAC وكلمات المرور مع الحفاظ على سلامة تدفق TCP في Wireshark، وتصدير JSON، والتحليل الأمني المحلي عبر Ollama بخصوصية 100%.
 * **🇬🇧 English:** Open-source cross-platform tool to anonymize IP/MAC addresses, perform length-preserving credential redaction without breaking Wireshark TCP streams, export AI-ready JSON, and run offline security triage via local Ollama models.
 * **🇫🇷 Français:** Outil open-source multiplateforme pour anonymiser les fichiers `PCAP/PCAPNG`, masquer les identifiants sans casser les flux TCP dans Wireshark, exporter en JSON et lancer une analyse de sécurité locale avec Ollama.
 * **🇪🇸 Español:** Herramienta multiplataforma de código abierto para anonimizar capturas `PCAP/PCAPNG`, censurar credenciales preservando la longitud de los paquetes TCP en Wireshark, exportar JSON y analizar el tráfico localmente con Ollama.
@@ -41,7 +41,7 @@
 ---
 
 <a id="arabic-docs"></a>
-# 🇸🇦 الدليل الشامل باللغة العربية
+# 🇮🇶 الدليل الشامل باللغة العربية
 
 **PCAP Sanitizer Studio** هي أداة سطح مكتب وسطر أوامر مفتوحة المصدر متعددة اللغات (**7 لغات**) مصممة لمحللي الأمن السيبراني، وفاحصي البرمجيات الخبيثة (Malware Analysis)، ومحققين الحوادث الرقمية (DFIR)؛ تعمل على تنقية ملفات الشبكة (`PCAP` / `PCAPNG` / `CAP`) من البيانات الحساسة، وتصديرها بصيغة `JSON`، وتحليلها تلقائياً داخل الواجهة عبر نماذج الذكاء الاصطناعي المحلية (**Ollama**) بخصوصية تامة 100% دون اتصال بالإنترنت.
 
@@ -60,8 +60,9 @@
 
 ## ✨ المميزات والقدرات التقنية
 
-* **🌐 واجهة متعددة اللغات (7 لغات عالمية — جديد في v1.2.0):**
+* **🌐 واجهة متعددة اللغات ووضع ملء الشاشة (جديد في v1.2.0):**
   * يدعم التطبيق التبديل الفوري من الشريط العلوي بين **العربية، الإنكليزية، الفرنسية، الإسبانية، الروسية، الصينية، والهندية** مع حفظ اللغة المفضلة تلقائياً، وتبديل اتجاه الواجهة (`RTL` / `LTR`)، وتوجيه نماذج **Ollama** لتوليد التقارير الأمنية بنفس اللغة المختارة.
+  * يتضمن زر تبديل وضع ملء الشاشة (**`F11`** مع الخروج عبر **`Esc`**) وإدارة مرنة لتكبير النافذة بالكامل على جميع أنظمة التشغيل.
 * **🔒 إخفاء متسق للعناوين (Consistent IP & MAC Anonymization):**
   * يحوّل عناوين الشبكة الداخلية (`10.x.x.x`، `172.16-31.x.x`، `192.168.x.x`) وعناوين الأجهزة الفيزيائية (`MAC Addresses`) إلى عناوين وهمية ثابتة ومطابقة طوال الملف (`10.250.x.x` و`02:00:00:xx:xx:xx`).
   * يتيح خياراً لإخفاء **عناوين IP العامة** أيضاً (`198.51.x.x`) عند الحاجة، مع استثناء عناوين البث المتعدد (`Multicast`) والـ `Loopback` للحفاظ على سلامة البروتوكولات.
@@ -182,7 +183,7 @@ pcap-sanitizer-studio/
 ## 🚀 دليل الاستخدام الشامل (الواجهة الرسومية + سطر الأوامر)
 
 ### أولاً: سيناريو العمل داخل الواجهة الرسومية
-1. **اختيار اللغة:** اختر لغتك من قائمة **`🌐 اللغة`** في أعلى النافذة (عربي، إنكليزي، فرنسي، إسباني، روسي، صيني، أو هندي).
+1. **اختيار اللغة:** اختر لغتك من قائمة **`🌐 اللغة`** في أعلى النافذة (عربي، إنكليزي، فرنسي، إسباني، روسي، صيني، أو هندي)، ويمكنك التبديل لوضع ملء الشاشة عبر زر **`⛶ ملء الشاشة (F11)`**.
 2. **تنقية الملفات:** اسحب ملفاً أو مجموعة ملفات (`.pcap` / `.pcapng` / `.cap`) وأفلتها في منطقة الإسقاط، أو اضغط **رفع عدة ملفات PCAP**.
 3. **خيارات الأتمتة:**
    * فعّل **إخفاء عناوين IP العامة أيضاً** لإخفاء عناوين الخوادم الخارجية.
@@ -254,8 +255,9 @@ pyinstaller --clean --noconfirm PcapSanitizer.spec
 
 ## ✨ Key Features & Technical Capabilities
 
-* **🌐 Built-In Multi-Language Interface (7 Languages — New in v1.2.0):**
+* **🌐 Built-In Multi-Language Interface & Fullscreen Mode (New in v1.2.0):**
   * Instant language switching directly from the top toolbar across **Arabic, English, French, Spanish, Russian, Chinese, and Hindi**, with persistent preference storage, automatic **RTL/LTR** layout adaptation, and localized **Ollama** security triage reports.
+  * Includes a dedicated fullscreen toggle (**`F11`**, press **`Esc`** to exit) and responsive full-window maximizing across Linux/GNOME, Windows, and macOS.
 * **🔒 Consistent IP & MAC Anonymization:**
   * Deterministically maps private IP ranges (`10.x.x.x`, `172.16–31.x.x`, `192.168.x.x`) and hardware `MAC` addresses to consistent synthetic identifiers (`10.250.x.x` and `02:00:00:xx:xx:xx`) across the entire capture, preserving host-to-host communication graphs.
   * Optional toggle to anonymize **public IP addresses** (`198.51.x.x`) as well, while excluding `Multicast` and `Loopback` addresses to maintain protocol integrity.
@@ -375,7 +377,7 @@ Run offline LLM security triage on your sanitized network captures without sendi
 ## 🚀 Complete Usage Guide (GUI & CLI)
 
 ### 1. Desktop GUI Workflow
-1. **Choose Language:** Pick any of the 7 supported languages from the **`🌐 Language`** dropdown in the top bar.
+1. **Choose Language:** Pick any of the 7 supported languages from the **`🌐 Language`** dropdown in the top bar, or toggle fullscreen via **`⛶ Fullscreen (F11)`**.
 2. **Sanitize Captures:** Drag and drop one or more `.pcap` / `.pcapng` / `.cap` files into the drop zone, or click **Select PCAP Files**.
 3. **Automation Options:**
    * Enable **Also anonymize public IP addresses** to mask external server IPs too.
