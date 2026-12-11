@@ -1,0 +1,13 @@
+.git
+.github
+pcap_env
+dist
+build
+assets
+__pycache__
+*.pyc
+*.pcap
+*.pcapng
+*.cap
+*.json
+*.md
